@@ -1,0 +1,6 @@
+*.exe
+*.txt
+.cph/
+.vscode/
+cses/
+*.s
