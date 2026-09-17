@@ -64,129 +64,25 @@ int32_t main() {
     #endif
     fastio();
     int t = 1;
+    cin >> t;
     while(t--) {
         // solve();
-        int n;int i=1;
-        while(true){
-            cin>>n;
-            string s;cin>>s;i++;
-            if(i==79){cout<<s;debug(s)break;}
+        int n;cin>>n;vector<int>arr(n);for(auto&x:arr)cin>>x;sort(arr.begin(),arr.end());
+        int mid=-1;
+        if(n&1)mid=(n/2)+1;
+        else mid=n/2;
+        int l=0,r=0;
+        for(int i=0;i<mid-1;i++)if(arr[i]==arr[mid-1])l++;
+        for(int i=mid;i<n;i++){
+            debug(arr[i])debug(arr[mid])debug(i)
+            if(arr[i]==arr[mid-1])r++;
         }
-        
+        int lc=mid-1;
+        int rc=n-mid;
+        lc-=l;
+        rc-=r;
+        debug(lc)debug(rc)debug(l)debug(r)debug(mid);
+        cout<<max(lc,rc)<<'\n';
     }
     return 0;
 }
-/*
-1
-0
-1
-1
-2
-00
-2
-10
-2
-01
-2
-11
-3
-000
-3
-100
-3
-010
-3
-110
-3
-001
-3
-101
-3
-011
-3
-111
-4
-0000
-4
-1000
-4
-0100
-4
-1100
-4
-0010
-4
-1010
-4
-0110
-4
-1110
-4
-0001
-4
-1001
-4
-0101
-4
-1101
-4
-0011
-4
-1011
-4
-0111
-4
-1111
-5
-00000
-5
-10000
-5
-01000
-5
-11000
-5
-00100
-5
-10100
-5
-01100
-5
-11100
-5
-00010
-5
-10010
-5
-01010
-5
-11010
-5
-00110
-5
-10110
-5
-01110
-5
-11110
-5
-00001
-5
-10001
-5
-01001
-5
-11001
-5
-00101
-5
-10101
-5
-01101
-5
-11101
-5
-00011
-5
-1001
-*/
